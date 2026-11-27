@@ -11,19 +11,15 @@
  * Text Domain: options-for-twenty-twenty
  */
 
-
-
 if (!defined('ABSPATH')) {
     exit('This isn\'t the page you\'re looking for. Move along, move along.');
 }
-
-
 
 if (!class_exists('options_for_twenty_twenty_class')) {
 
 	class options_for_twenty_twenty_class {
 
-        public static $version = '1.6.6';
+        const VERSION = '1.6.6';
 
 		function __construct() {
 
@@ -3369,5 +3365,3 @@ if ($mod) {
     }
 
 }
-
-?>
