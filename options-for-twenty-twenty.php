@@ -3322,15 +3322,16 @@ if ($mod) {
 
     if (ofttCommon::is_theme_being_used('twentytwenty')) {
 
-	    $options_for_twenty_twenty_object = new options_for_twenty_twenty_class();
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- The Premium plugin uses this global to detect the base plugin and remove its hooks.
+        $options_for_twenty_twenty_object = new options_for_twenty_twenty_class();
 
     } else {
 
         if (is_admin()) {
 
-            $themes = wp_get_themes();
+            $oftt_themes = wp_get_themes();
 
-            if (!isset($themes['twentytwenty'])) {
+            if (!isset($oftt_themes['twentytwenty'])) {
 
                 add_action('admin_notices', 'oftt_wrong_theme_notice');
 
